@@ -32,7 +32,7 @@
 - PATH 上有 `ldid` 时，会给应用做 ad hoc 签名。
 - 编好的 IPA 在 `build/`。
 
-`bash tests/run.sh` 用模拟卡测试卡片库（`lib/`，纯 C），共 107 项，开 ASan 和 UBSan，Linux 和 macOS 都能跑。`cli/nfcread.c` 是同一个库做成的命令行工具，在手机 shell 里用。
+`bash tests/run.sh` 用模拟卡测试卡片库（`lib/`，纯 C），共 109 项，开 ASan 和 UBSan，Linux 和 macOS 都能跑。`cli/nfcread.c` 是同一个库做成的命令行工具，在手机 shell 里用。
 
 发布版（tag `v*`）由 GitHub Actions 在 macOS 上编译，附带 `NFCReader-<版本>.ipa`。它们没有苹果签名，是给 K40 移植用的，这个移植不需要苹果签名就能装应用。
 

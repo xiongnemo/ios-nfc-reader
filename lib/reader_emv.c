@@ -13,7 +13,7 @@ static const struct {
 	{ "A000000003", "Visa" }, { "A000000004", "Mastercard" }, { "A000000333", "UnionPay" },
 	{ "A000000025", "American Express" }, { "A000000065", "JCB" }, { "A000000152", "Discover" },
 	{ "A000000324", "Discover" }, { "A000000277", "Interac" }, { "A000000524", "RuPay" }, { "A000000658", "Mir" },
-	{ "A000000384", "eftpos" },
+	{ "A000000384", "eftpos" }, { "A000000790", "American Express" },     /* (Amex's own in China: "AMEX CHINA") */
 };
 
 /* tried one by one when the card has no PPSE (or an empty one) */
@@ -362,10 +362,20 @@ probe(const struct nfc_target *target, const struct nfc_terminal *terminal, stru
 	}
 	info->kind = CARD_BANK;
 	snprintf(info->reader, sizeof(info->reader), "emv");
-	/* the issuer: the networks, in the card's order ("eftpos + Visa") */
+	/* the issuer: the networks, in the card's order ("eftpos + Visa"); one this table does not know ("Bank card")
+	   only if no other is known (12-05: a Mastercard with A000000010 beside its A000000004 read "Bank card +
+	   Mastercard") */
+	int known = 0;
+
+	for (int i = 0; i < app_count; i++) {
+		known += strcmp(scheme_of(apps[i].aid), "Bank card") != 0;
+	}
 	for (int i = 0, n = 0; i < app_count; i++) {
 		const char *scheme = scheme_of(apps[i].aid);
 
+		if (known > 0 && strcmp(scheme, "Bank card") == 0) {
+			continue;
+		}
 		if (strstr(info->issuer, scheme) == NULL) {
 			n += snprintf(info->issuer + n, sizeof(info->issuer) - (size_t)n, "%s%s", n ? " + " : "", scheme);
 			if ((size_t)n >= sizeof(info->issuer)) {

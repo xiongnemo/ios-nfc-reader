@@ -363,6 +363,31 @@ test_unionpay(void)
 	}
 }
 
+/* two applications, one of a network the table does not know (as a real Mastercard's A000000010 beside A000000004,
+ * 12-05): the issuer names only the known one */
+static const struct rule two_networks[] = {
+	{ "00A404000E", "6F[84[\"2PAY.SYS.DDF01\"] A5[BF0C[61[4F[A0000000108888] 87[01]] 61[4F[A0000000041010] 87[02]]]]] 9000" },
+	{ "00A4040007 A0000000108888", "6F[84[A0000000108888] A5[50[\"Mastercard\"]]] 9000" },
+	{ "00A4040007 A0000000041010", "6F[84[A0000000041010] A5[50[\"Mastercard\"]]] 9000" },
+	{ "80A80000", "77[94[08010100] 57[5555555555554444D30092010000000000000F]] 9000" },
+	{ "00B2010C", "70[5F24[300930]] 9000" },
+	{ NULL, NULL },
+};
+
+static void
+test_two_networks(void)
+{
+	struct sim sim = { two_networks, 0, { { 0 } }, { 0 } };
+	struct nfc_target t = target_of(&sim, NFC_TECH_ISO_DEP_A);
+	struct card_info info;
+	int got = card_read(&t, &terminal_default, &info);
+
+	print_card("Mastercard, two applications", got, &info);
+	CHECK(got == 1 && strcmp(info.issuer, "Mastercard") == 0, "two networks: %d, issuer \"%s\"", got, info.issuer);
+	CHECK(field_is(&info, "Application 2", "Mastercard (A0000000041010)"), "two networks: application 2 %s",
+	    card_field_value(&info, "Application 2") ?: "");
+}
+
 /* a Mastercard that refuses GPO: still a bank card, but read failed */
 static const struct rule mastercard_refusing[] = {
 	{ "00A404000E", "6F[84[\"2PAY.SYS.DDF01\"] A5[BF0C[61[4F[A0000000041010] 87[01]]]]] 9000" },
@@ -849,6 +874,7 @@ main(int argc, char **argv)
 	test_visa();
 	test_unionpay();
 	test_refused();
+	test_two_networks();
 	test_tunion();
 	test_tunion_overdrawn();
 	test_opal();

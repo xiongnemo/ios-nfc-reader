@@ -33,7 +33,7 @@ ld64, and an iPhoneOS SDK: `CC=xnu-clang SDK=$THEOS/sdks/iPhoneOS16.5.sdk ./buil
 turns the station tables into the app's `stations-jp.bin`. With `ldid` on the PATH, the app gets an ad-hoc signature.
 The IPA is in `build/`.
 
-`bash tests/run.sh` runs the card library (`lib/`, plain C) against simulated cards (107 checks) with ASan and UBSan,
+`bash tests/run.sh` runs the card library (`lib/`, plain C) against simulated cards (109 checks) with ASan and UBSan,
 on Linux or macOS. `cli/nfcread.c` is the same library as a command-line tool for the phone's shell.
 
 Releases (tags `v*`) are built by GitHub Actions on macOS, with `NFCReader-<version>.ipa` attached. They are not
