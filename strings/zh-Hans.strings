@@ -1,0 +1,147 @@
+/* NFC Reader 的简体中文。键是英文原文（应用自己的，和卡片库给出的字段名、交易类型）。 */
+
+/* screens */
+"NFC Reader" = "NFC 读卡";
+"Back" = "返回";
+"Hold a card flat against the back of the phone" = "把卡平贴在手机背面";
+"Try again" = "重试";
+"Bank cards, China T-Union, Japan's IC cards (Suica, ICOCA, PASMO ...), Opal and Myki. Read only: nothing is written to a card, nothing is kept or sent anywhere." = "银行卡、交通联合、日本交通 IC 卡（Suica、ICOCA、PASMO 等）、Opal 和 Myki。只读：不往卡里写任何东西，也不保存、不上传任何数据。";
+"Waiting for a card ..." = "等待卡片……";
+"Reading -- keep the card still" = "正在读取，请别移动卡片";
+"This phone's system has no NFC reader. NFC Reader needs the Redmi K40 / POCO F3 port with its NFC driver (boot-arg nfc=2, on by default since kit 1.8)." = "这台手机的系统没有 NFC 读卡接口。NFC 读卡需要 Redmi K40 / POCO F3 移植版和它的 NFC 驱动（启动参数 nfc=2，kit 1.8 起默认开启）。";
+"Another app is using the NFC reader." = "另一个应用正在使用 NFC 读卡器。";
+"The NFC reader reported an error" = "NFC 读卡器出错";
+"Bank card" = "银行卡";
+"Transit card" = "交通卡";
+"Card" = "卡片";
+"Read another" = "再读一张";
+"Details" = "详细信息";
+"History (from the card)" = "记录（卡内保存）";
+"No reader in NFC Reader knows this card yet: only its technology and identity are shown." = "NFC 读卡还不认识这种卡，只显示它的技术类型和 ID。";
+"The card was not read to the end" = "卡片没有读完";
+"Tap the card number to show it. Nothing is stored or sent; the card's cryptogram is not kept." = "点卡号显示完整号码。不保存、不上传任何数据，也不保留卡片的密文。";
+"Exchanges with the card:" = "与卡片交互次数：";
+"Technology" = "技术";
+"Card ID" = "卡片 ID";
+"Unknown card" = "未知卡片";
+"then" = "余额";
+"Copy" = "复制";
+"Application" = "应用";
+
+/* about */
+"About" = "关于";
+"Cards it reads" = "能读的卡";
+"Read only" = "只读";
+"NFC chip" = "NFC 芯片";
+"Station names" = "站名";
+"Version" = "版本";
+"Bank cards (EMV: Visa, Mastercard, UnionPay, Amex, JCB, eftpos ...)" = "银行卡（EMV：Visa、Mastercard、银联、Amex、JCB、eftpos 等）";
+"Every payment application on the card, the card number (masked until tapped), expiry, the cardholder's name if the card gives it, the card's own transaction log if it keeps one" = "卡上的每个支付应用、卡号（点一下才显示完整）、有效期、持卡人姓名（卡片提供时）、卡内保存的交易记录（卡片有时）";
+"China T-Union (交通联合)" = "交通联合";
+"Card number, validity, balance, the last 10 transactions" = "卡号、有效期、余额、最近 10 笔交易";
+"Japan IC: Suica, ICOCA, PASMO, Kitaca, TOICA, manaca, SUGOCA, nimoca, Hayakaken, PiTaPa" = "日本交通 IC 卡：Suica、ICOCA、PASMO、Kitaca、TOICA、manaca、SUGOCA、nimoca、Hayakaken、PiTaPa";
+"Which card, balance, the last 20 records with fares and stations" = "卡种、余额、最近 20 条记录（含金额和站名）";
+"Opal (Transport for NSW)" = "Opal（新南威尔士州交通局）";
+"Card number, balance, weekly trips, the last tap" = "卡号、余额、本周次数、最后一次刷卡";
+"Myki (Public Transport Victoria)" = "Myki（维多利亚州公共交通）";
+"Card number only: Myki keeps its balance and trips encrypted" = "只有卡号：Myki 的余额和行程是加密的";
+"Nothing is written to a card, no PIN is asked for, nothing is stored or sent anywhere." = "不往卡里写任何东西，不要密码，不保存、不上传任何数据。";
+"A bank card is read the way a terminal starts a zero-amount enquiry; the cryptogram it answers with is not kept. Locked data (Myki's balance, protected files) is not attacked." = "银行卡按终端发起零金额查询的方式读取，卡片回的密文不保留。上锁的数据（Myki 的余额、受保护的文件）不会去破解。";
+"Not known yet (it is read when the reader first opens)" = "暂不知道（读卡器第一次打开时读取）";
+"The K40 port's own NCI driver (no Apple NFC daemon), /dev/hakios-nfc" = "K40 移植版自己的 NCI 驱动（不用苹果的 NFC 服务），/dev/hakios-nfc";
+"Japan IC stations and bus stops" = "日本交通 IC 卡的车站和巴士站";
+"From Metrodroid's Suica tables (GPL-3.0-or-later), which come from FareBot and the IC SFCard Fan volunteers. English names are machine translations." = "来自 Metrodroid 的 Suica 站名表（GPL-3.0-or-later），其数据出自 FareBot 和 IC SFCard Fan 的志愿者。英文站名是机器翻译。";
+
+/* the card library's field labels and values */
+"Card number" = "卡号";
+"Expires" = "有效期至";
+"Cardholder" = "持卡人";
+"Valid from" = "启用日期";
+"Valid to" = "有效期至";
+"Issuer id" = "发卡机构代码";
+"Weekly trips" = "本周次数";
+"Auto top-up" = "自动充值";
+"Tap counter" = "刷卡计数";
+"Balance" = "余额";
+"on" = "开";
+"off" = "关";
+"locked on the card" = "卡内加密，无法读取";
+
+/* cards and issuers */
+"T-Union transit card" = "交通联合卡";
+"T-Union" = "交通联合";
+"Japan transit IC card" = "日本交通 IC 卡";
+"Japan transit IC" = "日本交通 IC";
+"Transport for NSW" = "新南威尔士州交通局";
+"Public Transport Victoria" = "维多利亚州公共交通";
+"JR East" = "JR 东日本";
+"JR West" = "JR 西日本";
+"JR Hokkaido" = "JR 北海道";
+"JR Central" = "JR 东海";
+"JR Kyushu" = "JR 九州";
+"Nagoya" = "名古屋";
+"Nishitetsu" = "西铁";
+"Fukuoka City Subway" = "福冈市地铁";
+"PASMO (Tokyo)" = "PASMO（东京）";
+
+/* records: bank cards */
+"purchase" = "消费";
+"cash" = "取现";
+"purchase with cashback" = "消费并取现";
+"refund" = "退款";
+"balance enquiry" = "余额查询";
+"transaction" = "交易";
+
+/* records: China's PBOC purse */
+"top-up (deposit)" = "圈存（电子存折）";
+"top-up" = "充值";
+"unload" = "圈提";
+"withdrawal" = "取款";
+"purchase (deposit)" = "消费（电子存折）";
+"overdraft change" = "透支额度修改";
+"credit purchase" = "信用消费";
+"ride" = "乘车";
+
+/* records: Japan IC */
+"ticket purchase" = "购票";
+"fare adjustment" = "补票";
+"admission payment" = "入场付费";
+"booth exit" = "人工窗口出站";
+"new card" = "新卡";
+"booth deduction" = "人工窗口扣款";
+"bus" = "巴士";
+"reissue" = "补发";
+"Shinkansen" = "新干线";
+"entry (auto top-up)" = "进站（自动充值）";
+"exit (auto top-up)" = "出站（自动充值）";
+"bus top-up" = "巴士上充值";
+"bus special ticket" = "巴士特殊票";
+"bonus top-up" = "积分充值";
+"register top-up" = "收银台充值";
+"purchase cancelled" = "消费取消";
+"admission" = "入场";
+"third-party payment" = "第三方支付";
+"third-party admission" = "第三方入场";
+
+/* records: Opal */
+"none" = "无";
+"tap on" = "上车刷卡";
+"transfer (same mode)" = "换乘（同种交通）";
+"transfer (other mode)" = "换乘（不同交通）";
+"tap on (Manly ferry)" = "上船刷卡（Manly 渡轮）";
+"transfer (Manly, same)" = "换乘（Manly，同种交通）";
+"transfer (Manly, other)" = "换乘（Manly，不同交通）";
+"tap off (distance fare)" = "下车刷卡（按里程）";
+"tap off (flat fare)" = "下车刷卡（固定票价）";
+"journey done (auto on)" = "行程结束（自动上车）";
+"journey done (auto off)" = "行程结束（自动下车）";
+"tap on reversed" = "上车刷卡已撤销";
+"tap on rejected" = "上车刷卡被拒";
+
+/* places */
+"shop" = "商店";
+"vending machine" = "自动售货机";
+"top-up machine" = "充值机";
+"rail" = "铁路";
+"ferry / light rail" = "渡轮 / 轻轨";
+"terminal" = "终端";

@@ -1,0 +1,2 @@
+/* NFC Reader's strings in English: the keys are the English text itself (the app's and the card library's), so this
+   table is empty and every key stands for itself. zh-Hans.strings has them all. */
