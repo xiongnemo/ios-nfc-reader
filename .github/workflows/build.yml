@@ -25,4 +25,9 @@ jobs:
         run: |
           v=${GITHUB_REF_NAME#v}
           cp build/NFCReader.ipa "build/NFCReader-$v.ipa"
-          gh release create "$GITHUB_REF_NAME" "build/NFCReader-$v.ipa" --title "NFC Reader $v" --notes "Not signed by Apple: for the Redmi K40 / POCO F3 iOS port (https://github.com/xiongnemo/hakios-alioth), whose kernel has the NFC reader this app talks to (kit 1.8 or later)."
+          # (a release that is there already -- the tag pushed again -- gets the new file in place of the old one)
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "build/NFCReader-$v.ipa" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "build/NFCReader-$v.ipa" --title "NFC Reader $v" --notes "Not signed by Apple: for the Redmi K40 / POCO F3 iOS port (https://github.com/xiongnemo/hakios-alioth), whose kernel has the NFC reader this app talks to (kit 1.8 or later)."
+          fi

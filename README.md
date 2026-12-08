@@ -1,9 +1,10 @@
+English | [中文](README.zh.md)
+
 # NFC Reader
 
-[中文](README.zh.md)
-
-A read-only NFC card reader for the [Redmi K40 / POCO F3 iOS port](https://github.com/xiongnemo/hakios-alioth). Hold
-a card against the back of the phone and it shows what the card itself keeps: its number, balance and recent history.
+A read-only NFC card reader for [hakios-alioth](https://github.com/xiongnemo/hakios-alioth) -- iOS 16.5 on the Redmi
+K40 / POCO F3 / Xiaomi Mi 11X. Hold a card against the back of the phone and it shows what the card itself keeps: its
+number, balance and recent history.
 
 It talks to the port's own NFC driver (`/dev/hakios-nfc`, the kernel's NCI driver for the phone's NXP SN100 chip),
 not to Apple's Core NFC, so it works only on that port, with kit 1.8 or later (or any kernel booted with `nfc=2`).
@@ -26,18 +27,36 @@ Each kind has been read from a real card on the phone.
 - Nothing read is stored or sent anywhere, and the app has no network access.
 - Locked data (Myki's balance, protected files, MIFARE Classic keys) is left alone.
 
+## Install
+
+Download `NFCReader-<version>.ipa` from [Releases](https://github.com/xiongnemo/ios-nfc-reader/releases). It is not
+signed by Apple: it is for the port, which installs apps without Apple's signature. Either
+
+- put it in the `apps` folder of the package the kit's `assemble` made (the folder with `start.bat`): it is installed
+  at every boot, over your local network; or
+- on the phone, open the **IPA Installer** app and give it the IPA's download link (or open the `.ipa` in Safari or
+  Files and share it to IPA Installer).
+
+On the port iOS's data is in RAM by default, so an app installed on the phone is gone after a restart; the `apps`
+folder puts it back at every boot.
+
 ## Build
 
-On macOS, `./build.sh` uses Xcode's clang and iPhoneOS SDK. Elsewhere, give it a clang that targets iOS and links with
-ld64, and an iPhoneOS SDK: `CC=xnu-clang SDK=$THEOS/sdks/iPhoneOS16.5.sdk ./build.sh`. It needs Python 3, which
-turns the station tables into the app's `stations-jp.bin`. With `ldid` on the PATH, the app gets an ad-hoc signature.
-The IPA is in `build/`.
+```sh
+./build.sh                                                   # macOS with Xcode (what GitHub Actions runs)
+CC=xnu-clang SDK=$THEOS/sdks/iPhoneOS16.5.sdk ./build.sh     # a clang that targets iOS and links with ld64, an iPhoneOS SDK
+```
 
-`bash tests/run.sh` runs the card library (`lib/`, plain C) against simulated cards (109 checks) with ASan and UBSan,
-on Linux or macOS. `cli/nfcread.c` is the same library as a command-line tool for the phone's shell.
+It needs Python 3, which turns the station tables into the app's `stations-jp.bin`. With `ldid` on the PATH, the app
+gets an ad-hoc signature. The IPA is in `build/`. The developer builds it in WSL 1 (Debian) on Windows 10 with
+hakios-alioth's toolchain (`xnu-clang` after `source xnu-env.sh`) and Theos' iPhoneOS 16.5 SDK.
 
-Releases (tags `v*`) are built by GitHub Actions on macOS, with `NFCReader-<version>.ipa` attached. They are not
-signed by Apple: they are for the K40 port, which installs apps without Apple's signature.
+`bash tests/run.sh` runs the card library (`lib/`, plain C) against simulated cards (109 checks) with ASan and UBSan:
+GitHub Actions runs it on macOS before every build, the developer in WSL 1. `cli/nfcread.c` is the same library as a
+command-line tool for the phone's shell.
+
+GitHub Actions builds the IPA on every push (the run's artifact); a tag `v<version>` publishes it on Releases as
+`NFCReader-<version>.ipa`.
 
 ## Adding a card
 
